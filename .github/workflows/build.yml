@@ -1,0 +1,32 @@
+
+name: Build Aplikasi Tiket Bus
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Mengambil kode dari GitHub
+        uses: actions/checkout@v4
+
+      - name: Menyiapkan Compiler C++
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: mingw-w64-x86_64-gcc
+
+      - name: Mengubah C++ menjadi EXE
+        shell: msys2 {0}
+        run: g++ tiketbus.cpp -o TiketBus.exe -std=c++17
+
+      - name: Menyimpan hasil EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: TiketBus-Windows-EXE
+          path: TiketBus.exe
